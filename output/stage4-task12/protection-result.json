@@ -1,0 +1,13 @@
+{
+  "protected_files": 1543,
+  "changed_existing_files": [
+    "README.md",
+    "evaluation/README.md"
+  ],
+  "verified_unchanged_files": 1541,
+  "qdrant_equal": true,
+  "collections": [
+    "repopilot_code",
+    "repopilot_infra_smoke"
+  ]
+}

@@ -2,7 +2,7 @@
 
 RepoPilot is a repository-level AI software engineering agent developed in small,
 explicit stages. The current codebase completes **Stage 1 / Task 8**, **Stage 2 / Task 10**
-and **Stage 3 / Tasks 1–13**, plus **Stage 4 / Tasks 1–11**: a Vue app with LLM, retrieval, Code Chat and Issue Analyzer
+and **Stage 3 / Tasks 1–13**, plus **Stage 4 / Tasks 1–12**: a Vue app with LLM, retrieval, Code Chat and Issue Analyzer
 workspaces. The LLM workspace exposes normal chat, streaming chat, structured requirement
 analysis, and native tool calling through a configurable FastAPI LLM API.
 The backend also exposes embedding preview, cosine similarity and read-only
@@ -112,7 +112,14 @@ LLM probes preserve one Fusion improvement, one ranking interference case is
 documented from the formal run, and invalid/truncated or locator-changing
 outputs fall back without retries. All raw requests, vectors, ranks, Context,
 costs and before/after evidence are replayable offline. Expansion remains off;
-the existing API/UI contracts are unchanged. Task 12 Context Selection is next.
+the existing API/UI contracts are unchanged.
+
+Stage 4 Task 12 adds an optional file diversity strategy before ContextBuilder.
+Across 52 frozen questions, it increased the mean number of files in
+development contexts from 2.75 to 3.09. Complete range Recall fell from 89.58%
+to 88.54%, so rank order remains the default. Four actual local model requests
+confirmed the emitted Sources and their citation coordinates.
+[Context selection comparison and reproduction](docs/stage-4-task-12-context-selection.md).
 
 Stage 2 **finds code**; Stage 3 Task 7 adds a backend RAG endpoint using real
 retrieved context. The Retrieval Debug endpoint still returns source chunks.
@@ -1287,8 +1294,9 @@ Code Chat takes one repository question and retrieves fresh context.
 The Stage 1 tool returns fixed simulated project data; Code Chat and Issue
 Analyzer provide no tools. Persistent sessions, streaming RAG and repository-agent
 orchestration remain outside the current scope. Stage 3 final functional acceptance
-and Stage 4 Tasks 1–11 are complete: Dense baseline, evaluation, candidates,
+and Stage 4 Tasks 1–12 are complete: Dense baseline, evaluation, candidates,
 tokenizer, snapshots, BM25, Exact, Hybrid, Debug integration and optional independent
-reranking and bounded optional query expansion. Code Chat/Issue Analyzer still use Dense; Context Selection,
-RAG strategy integration and final ablation are later tasks. The current local model's
+reranking, bounded optional query expansion and context selection. Code Chat and
+Issue Analyzer still use Dense. RAG strategy integration and final ablation are
+later tasks. The current local model's
 answer quality has not passed acceptance.

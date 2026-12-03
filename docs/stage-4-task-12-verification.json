@@ -1,0 +1,86 @@
+{
+  "task": "Stage 4 / Task 12",
+  "completed": true,
+  "created_at": "2026-12-03T21:21:42.227709+08:00",
+  "formal_report": {
+    "path": "evaluation/reports/stage4_context_selection_20261203_task12.json",
+    "sha256": "c42fa9c87c63e9ff8545d5cae03724342c3c8feb8571c4165f8e1fe5be385aba"
+  },
+  "actual_model_requests": {
+    "path": "evaluation/reports/stage4_context_selection_20261203_task12_live.json",
+    "sha256": "7fac8497c3fbc091f6afefa99c953aa470a34c1f4db949fc27269c099e886036"
+  },
+  "cases": 52,
+  "holdout_queried": false,
+  "offline_network_attempts": 0,
+  "tests": {
+    "backend_passed": 1386,
+    "backend_skipped": 6,
+    "evaluation_passed": 267,
+    "frontend_passed": 76,
+    "frontend_build_passed": true
+  },
+  "actual_model_calls": 4,
+  "empty_context_controls": 2,
+  "embedding_calls": 0,
+  "reranker_calls": 0,
+  "protected_state": {
+    "protected_files": 1543,
+    "changed_existing_files": [
+      "README.md",
+      "evaluation/README.md"
+    ],
+    "verified_unchanged_files": 1541,
+    "qdrant_equal": true,
+    "collections": [
+      "repopilot_code",
+      "repopilot_infra_smoke"
+    ]
+  },
+  "services": {
+    "api": 200,
+    "web": 200
+  },
+  "evidence": {
+    "backend-tests.log": {
+      "path": "output/stage4-task12/backend-tests.log",
+      "sha256": "e9eee339f7f849d3bc608ad07da1626b12157682398f2f171e7a3f4cf1228cce"
+    },
+    "evaluation-tests.log": {
+      "path": "output/stage4-task12/evaluation-tests.log",
+      "sha256": "14d69aae8557ee7370423535ee26336075308c7edd6e7413fce971e8ae773243"
+    },
+    "frontend-tests.log": {
+      "path": "output/stage4-task12/frontend-tests.log",
+      "sha256": "ccf9a81d1023ce67580c720f329509a9ae8e515542336332dca3469c208d2e8f"
+    },
+    "frontend-build.log": {
+      "path": "output/stage4-task12/frontend-build.log",
+      "sha256": "7f7f025b0d29e2394532704c2860b9d75e4002caad95b81960a6eaa91b84d877"
+    },
+    "model-requests.log": {
+      "path": "output/stage4-task12/model-requests.log",
+      "sha256": "2c987a8abb53a8c937ad249adf33f3800d9722eb6c8e7fc14097c16505bb9cc2"
+    },
+    "workspace-before.json": {
+      "path": "output/stage4-task12/workspace-before.json",
+      "sha256": "b7b55b7ce4d56e8044cd045fe3768e3f1e68f866549d39819c63ec9c37255717"
+    },
+    "configuration.json": {
+      "path": "output/stage4-task12/configuration.json",
+      "sha256": "637b9a695a13cc7e6fa7ffee750894e95080cefa7df97cada458bcfe6146ca4f"
+    },
+    "qdrant-before.json": {
+      "path": "output/stage4-task12/qdrant-before.json",
+      "sha256": "599cb4530069de59e64b2bfd0a759b2f02acee49f2e7a0186d1add0f592962ab"
+    },
+    "protection-result.json": {
+      "path": "output/stage4-task12/protection-result.json",
+      "sha256": "6d887281b5424dd21360197f3c66a9b5faef40f5c04bc2a9773dbbd151ceaf35"
+    }
+  },
+  "live_verifier": {
+    "path": "evaluation/stage4/verify_context_requests.py",
+    "sha256": "e15e9d4bdcbca6cdb96add0883192bc487af6b62e70fd9d107e98387214ef278"
+  }
+}

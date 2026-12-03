@@ -1,5 +1,27 @@
 # Repository evaluation
 
+## Stage 4 Task 12 context selection
+
+The ranked and file diversity policies share the same frozen Hybrid pool and
+ContextBuilder budgets for 52 questions. Coverage uses the exact source slices
+serialized into the RAG message. Development complete range Recall fell from
+89.58% to 88.54% and historical complete range Recall fell from 73.61% to 65.28%.
+Rank order remains the default. [Formal comparison](reports/stage4_context_selection_20261203_task12.json).
+
+Four actual requests to the local model replayed two observed evidence losses.
+The receipt retains the request bodies, delivered source ranges, returned
+citations and two empty-context controls. [Model request receipt](reports/stage4_context_selection_20261203_task12_live.json).
+
+Run both offline verification commands from the repository root.
+
+```powershell
+& services/api/.venv/Scripts/python.exe evaluation/stage4/evaluate_context_selection.py --verify-only evaluation/reports/stage4_context_selection_20261203_task12.json
+& services/api/.venv/Scripts/python.exe -m evaluation.stage4.verify_context_requests evaluation/reports/stage4_context_selection_20261203_task12.json --verify-only evaluation/reports/stage4_context_selection_20261203_task12_live.json
+```
+
+The comparison records original and selected ranks, emitted coverage, partial
+source coordinates and the candidate selection costs. [Task 12 implementation and reproduction](../docs/stage-4-task-12-context-selection.md).
+
 ## Stage 4 Task 11 bounded expansion, actual new vectors and retained failures
 
 The [Task 11 report](reports/stage4_expansion_20261101_task11.json) retains all
